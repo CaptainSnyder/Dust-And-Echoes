@@ -1,0 +1,57 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://ui/mission_objective.gd" id="1"]
+
+[node name="MissionObjective" type="CanvasLayer"]
+script = ExtResource("1")
+
+[node name="ObjectivePanel" type="PanelContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -320.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 90.0
+grow_horizontal = 0
+
+[node name="VBox" type="VBoxContainer" parent="ObjectivePanel"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="ObjectivePanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Mission Objective"
+
+[node name="ObjectiveLabel" type="Label" parent="ObjectivePanel/VBox"]
+layout_mode = 2
+autowrap_mode = 2
+text = "Destroy all hostile ships (2 remaining)"
+
+[node name="VictoryPanel" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -80.0
+offset_right = 150.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="VictoryPanel"]
+layout_mode = 2
+
+[node name="VictoryLabel" type="Label" parent="VictoryPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+text = "Victory!"
+
+[node name="ResetButton" type="Button" parent="VictoryPanel/VBox"]
+focus_mode = 0
+layout_mode = 2
+text = "Reset (Debug)"

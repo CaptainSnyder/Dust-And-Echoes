@@ -1,0 +1,61 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Shader" path="res://shaders/skybox_cube.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/skybox/front.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/skybox/back.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/skybox/left.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/skybox/right.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/skybox/top.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/skybox/bottom.png" id="7"]
+[ext_resource type="Script" path="res://scripts/camera_controller.gd" id="9"]
+[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://ui/ship_info_panel.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://ui/command_panel.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://ui/mission_objective.tscn" id="13"]
+[ext_resource type="Script" path="res://scripts/deployment_manager.gd" id="14"]
+[ext_resource type="PackedScene" path="res://ui/deployment_panel.tscn" id="15"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1"]
+shader = ExtResource("1")
+shader_parameter/front_tex = ExtResource("2")
+shader_parameter/back_tex = ExtResource("3")
+shader_parameter/left_tex = ExtResource("4")
+shader_parameter/right_tex = ExtResource("5")
+shader_parameter/top_tex = ExtResource("6")
+shader_parameter/bottom_tex = ExtResource("7")
+
+[sub_resource type="Sky" id="Sky_1"]
+sky_material = SubResource("ShaderMaterial_1")
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 2
+sky = SubResource("Sky_1")
+
+[node name="Main" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(0, 120, 300)
+rotation_degrees = Vector3(-45, 0, 0)
+current = true
+script = ExtResource("9")
+
+[node name="DeploymentManager" type="Node" parent="."]
+script = ExtResource("14")
+player_fleet_size = 10
+enemy_fleet_size = 10
+enemy_formation = 3
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-45, -30, 0)
+
+[node name="HUD" parent="." instance=ExtResource("10")]
+
+[node name="ShipInfoPanel" parent="." instance=ExtResource("11")]
+
+[node name="CommandPanel" parent="." instance=ExtResource("12")]
+
+[node name="DeploymentPanel" parent="." instance=ExtResource("15")]
+deployment_manager_path = NodePath("../DeploymentManager")

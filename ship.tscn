@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/ships/interstellar_frigate.glb" id="1"]
+[ext_resource type="Script" path="res://scripts/ship.gd" id="2"]
+
+[node name="Ship" type="Node3D"]
+script = ExtResource("2")
+speed = 10.0
+
+[node name="Visual" parent="." instance=ExtResource("1")]
+rotation_degrees = Vector3(0, 90, 0)
